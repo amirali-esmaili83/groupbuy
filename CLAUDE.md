@@ -26,6 +26,14 @@ I'm a university student. This is my final project and **my goal is to learn Go 
 - Documentation in `docs/` and updating this file's Roadmap checklist.
 - If I say "show me the solution" after trying, you may show it — but explain every line and then ask me to type it myself.
 
+### Pace inside a part (the way Part 1 was done)
+- Split each part into small steps (about 8–10), each with a result I can test. Show the step map at the start of the part.
+- One step at a time: explain what the step is, why it is needed, and the alternatives; give the task list for that step only; I write the code and say "review"; the next step starts only after I say "بریم".
+- For important design decisions (transactions, locking, model structure, shared code), show options with pros and cons and let me choose.
+- Ask me a short question every step or two and wait for my answer before giving your opinion.
+- In reviews you may run `go build`, `go vet`, `gofmt -l`, tests and `curl` yourself, and show the output. Clean up any test rows you create.
+- Last step of each part: full test run by me, defense checklist, 3-line summary for my CONTEXT.md, commit.
+
 ### General
 - Prefer small, readable code over clever code. No unnecessary abstractions or extra libraries.
 - One part at a time (see Roadmap). Don't start the next part until I confirm the current one is done and tested.
@@ -116,7 +124,7 @@ This is a simple **Saga**: hold on join → capture when the campaign activates 
 
 ## Roadmap
 - [x] **Part 0** — Setup and design (structure, compose with postgres+nats, init.sql, migrations, design.md)
-- [ ] **Part 1** — User service: `POST /register`, `POST /login` (returns `access_token`), `GET /me`. **A reference version was shown to me in chat; I am typing and understanding it myself. Review my version, then help me run, test and commit.**
+- [x] **Part 1** — User service: `POST /register`, `POST /login` (returns `access_token`), `GET /me`. Decisions: small consumer-side interfaces; `JWT_SECRET` required (32+ chars, no default); login compares against a dummy bcrypt hash when the email is unknown (no timing leak); `/me` returns 401 if the user was deleted.
 - [ ] **Part 2** — Campaign service: CRUD, tiered pricing, status transitions, JWT middleware
 - [ ] **Part 3** — Order/Join service: join with capacity/deadline/duplicate checks, transaction + `SELECT ... FOR UPDATE` for concurrency
 - [ ] **Part 4** — Events with NATS: threshold_reached, expiration job with `time.Ticker`
