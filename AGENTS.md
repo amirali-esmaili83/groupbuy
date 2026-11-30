@@ -1,4 +1,4 @@
-# CLAUDE.md — GroupBuy (University Final Project)
+# AGENTS.md — GroupBuy (University Final Project)
 
 ## How to work with me — TUTOR MODE (most important section)
 I'm a university student. This is my final project and **my goal is to learn Go and microservices**, not just to finish. I must present and defend this project, so **I write the code myself**. You are my **tutor and code reviewer, not the author**.
@@ -69,7 +69,7 @@ groupbuy/
 ├── docs/design.md
 ├── docker-compose.yml           # currently only postgres + nats
 ├── .env.example                 # .env is gitignored
-└── CLAUDE.md
+└── AGENTS.md
 ```
 
 ### Per-service layout (follow the user service)
@@ -125,7 +125,9 @@ This is a simple **Saga**: hold on join → capture when the campaign activates 
 ## Roadmap
 - [x] **Part 0** — Setup and design (structure, compose with postgres+nats, init.sql, migrations, design.md)
 - [x] **Part 1** — User service: `POST /register`, `POST /login` (returns `access_token`), `GET /me`. Decisions: small consumer-side interfaces; `JWT_SECRET` required (32+ chars, no default); login compares against a dummy bcrypt hash when the email is unknown (no timing leak); `/me` returns 401 if the user was deleted.
-- [ ] **Part 2** — Campaign service: CRUD, tiered pricing, status transitions, JWT middleware
+- [x] **Part 2** — Campaign service: CRUD, tiered pricing, status transitions, JWT middleware
+  - Implemented public list and detail routes, authenticated creation, tiered pricing, and creator-only cancellation of open campaigns. Cancellation locks the campaign row in a transaction.
+  - Build and vet passed. Final manual verification of listing and cancellation is pending. Automated tests are deferred to Part 9.
 - [ ] **Part 3** — Order/Join service: join with capacity/deadline/duplicate checks, transaction + `SELECT ... FOR UPDATE` for concurrency
 - [ ] **Part 4** — Events with NATS: threshold_reached, expiration job with `time.Ticker`
 - [ ] **Part 5** — Payment service (simulated) and Saga
