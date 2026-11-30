@@ -128,7 +128,9 @@ This is a simple **Saga**: hold on join → capture when the campaign activates 
 - [x] **Part 2** — Campaign service: CRUD, tiered pricing, status transitions, JWT middleware
   - Implemented public list and detail routes, authenticated creation, tiered pricing, and creator-only cancellation of open campaigns. Cancellation locks the campaign row in a transaction.
   - Build and vet passed. Final manual verification of listing and cancellation is pending. Automated tests are deferred to Part 9.
-- [ ] **Part 3** — Order/Join service: join with capacity/deadline/duplicate checks, transaction + `SELECT ... FOR UPDATE` for concurrency
+- [x] **Part 3** — Order/Join service: authenticated `POST /campaigns/{id}/join`, with status, deadline, capacity, and duplicate checks.
+  - Order fetches campaign details before opening a transaction. It locks the local campaign snapshot, calculates the price for the incoming participant, and records the participation and count increment in the same transaction.
+  - End-to-end verification passed: missing token returned 401, duplicate join returned 409, and two concurrent requests for the last slot produced one 201 and one 409. PostgreSQL contained two distinct participants priced at 100 and 80 toman, with `joined_count = 2`.
 - [ ] **Part 4** — Events with NATS: threshold_reached, expiration job with `time.Ticker`
 - [ ] **Part 5** — Payment service (simulated) and Saga
 - [ ] **Part 6** — Notification service
